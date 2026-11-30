@@ -1,0 +1,376 @@
+{
+  "protocolo": "datax-colab-v1",
+  "jobId": "amostra-01-inferencia-ecologica",
+  "metodoId": "inferencia-ecologica",
+  "versaoContrato": "1.0.0",
+  "competencia": "amostra-sintetica-2026-11",
+  "criadoEm": "2026-11-30T12:00:00.000Z",
+  "expiraEm": "2026-12-01T12:00:00.000Z",
+  "tentativa": 0,
+  "maxTentativas": 3,
+  "sha256Entrada": "fe87322b6ab6dd204b47cb73a2194d73c743607e057e3d48001eb905921726f1",
+  "entrada": {
+    "secoes": [
+      {
+        "id": "secao-001",
+        "votosCandidato": 58,
+        "votosValidos": 213,
+        "perfilEntorno": {
+          "jovens": 0.117,
+          "demais": 0.883
+        }
+      },
+      {
+        "id": "secao-002",
+        "votosCandidato": 185,
+        "votosValidos": 393,
+        "perfilEntorno": {
+          "jovens": 0.6304,
+          "demais": 0.3696
+        }
+      },
+      {
+        "id": "secao-003",
+        "votosCandidato": 192,
+        "votosValidos": 429,
+        "perfilEntorno": {
+          "jovens": 0.5998,
+          "demais": 0.4002
+        }
+      },
+      {
+        "id": "secao-004",
+        "votosCandidato": 116,
+        "votosValidos": 213,
+        "perfilEntorno": {
+          "jovens": 0.878,
+          "demais": 0.122
+        }
+      },
+      {
+        "id": "secao-005",
+        "votosCandidato": 138,
+        "votosValidos": 280,
+        "perfilEntorno": {
+          "jovens": 0.6878,
+          "demais": 0.3122
+        }
+      },
+      {
+        "id": "secao-006",
+        "votosCandidato": 249,
+        "votosValidos": 499,
+        "perfilEntorno": {
+          "jovens": 0.7589,
+          "demais": 0.2411
+        }
+      },
+      {
+        "id": "secao-007",
+        "votosCandidato": 106,
+        "votosValidos": 278,
+        "perfilEntorno": {
+          "jovens": 0.3525,
+          "demais": 0.6475
+        }
+      },
+      {
+        "id": "secao-008",
+        "votosCandidato": 149,
+        "votosValidos": 287,
+        "perfilEntorno": {
+          "jovens": 0.7663,
+          "demais": 0.2337
+        }
+      },
+      {
+        "id": "secao-009",
+        "votosCandidato": 161,
+        "votosValidos": 312,
+        "perfilEntorno": {
+          "jovens": 0.7882,
+          "demais": 0.2118
+        }
+      },
+      {
+        "id": "secao-010",
+        "votosCandidato": 131,
+        "votosValidos": 264,
+        "perfilEntorno": {
+          "jovens": 0.6652,
+          "demais": 0.3348
+        }
+      },
+      {
+        "id": "secao-011",
+        "votosCandidato": 144,
+        "votosValidos": 289,
+        "perfilEntorno": {
+          "jovens": 0.7627,
+          "demais": 0.2373
+        }
+      },
+      {
+        "id": "secao-012",
+        "votosCandidato": 117,
+        "votosValidos": 221,
+        "perfilEntorno": {
+          "jovens": 0.8424,
+          "demais": 0.1576
+        }
+      },
+      {
+        "id": "secao-013",
+        "votosCandidato": 103,
+        "votosValidos": 364,
+        "perfilEntorno": {
+          "jovens": 0.1228,
+          "demais": 0.8772
+        }
+      },
+      {
+        "id": "secao-014",
+        "votosCandidato": 112,
+        "votosValidos": 281,
+        "perfilEntorno": {
+          "jovens": 0.4272,
+          "demais": 0.5728
+        }
+      },
+      {
+        "id": "secao-015",
+        "votosCandidato": 124,
+        "votosValidos": 327,
+        "perfilEntorno": {
+          "jovens": 0.351,
+          "demais": 0.649
+        }
+      },
+      {
+        "id": "secao-016",
+        "votosCandidato": 124,
+        "votosValidos": 318,
+        "perfilEntorno": {
+          "jovens": 0.3869,
+          "demais": 0.6131
+        }
+      },
+      {
+        "id": "secao-017",
+        "votosCandidato": 240,
+        "votosValidos": 469,
+        "perfilEntorno": {
+          "jovens": 0.7175,
+          "demais": 0.2825
+        }
+      },
+      {
+        "id": "secao-018",
+        "votosCandidato": 71,
+        "votosValidos": 227,
+        "perfilEntorno": {
+          "jovens": 0.2336,
+          "demais": 0.7664
+        }
+      },
+      {
+        "id": "secao-019",
+        "votosCandidato": 127,
+        "votosValidos": 378,
+        "perfilEntorno": {
+          "jovens": 0.2078,
+          "demais": 0.7922
+        }
+      },
+      {
+        "id": "secao-020",
+        "votosCandidato": 176,
+        "votosValidos": 499,
+        "perfilEntorno": {
+          "jovens": 0.2848,
+          "demais": 0.7152
+        }
+      },
+      {
+        "id": "secao-021",
+        "votosCandidato": 236,
+        "votosValidos": 428,
+        "perfilEntorno": {
+          "jovens": 0.8895,
+          "demais": 0.1105
+        }
+      },
+      {
+        "id": "secao-022",
+        "votosCandidato": 82,
+        "votosValidos": 234,
+        "perfilEntorno": {
+          "jovens": 0.2415,
+          "demais": 0.7585
+        }
+      },
+      {
+        "id": "secao-023",
+        "votosCandidato": 141,
+        "votosValidos": 322,
+        "perfilEntorno": {
+          "jovens": 0.558,
+          "demais": 0.442
+        }
+      },
+      {
+        "id": "secao-024",
+        "votosCandidato": 141,
+        "votosValidos": 425,
+        "perfilEntorno": {
+          "jovens": 0.2413,
+          "demais": 0.7587
+        }
+      },
+      {
+        "id": "secao-025",
+        "votosCandidato": 90,
+        "votosValidos": 273,
+        "perfilEntorno": {
+          "jovens": 0.2174,
+          "demais": 0.7826
+        }
+      },
+      {
+        "id": "secao-026",
+        "votosCandidato": 191,
+        "votosValidos": 360,
+        "perfilEntorno": {
+          "jovens": 0.7492,
+          "demais": 0.2508
+        }
+      },
+      {
+        "id": "secao-027",
+        "votosCandidato": 184,
+        "votosValidos": 323,
+        "perfilEntorno": {
+          "jovens": 0.8713,
+          "demais": 0.1287
+        }
+      },
+      {
+        "id": "secao-028",
+        "votosCandidato": 129,
+        "votosValidos": 290,
+        "perfilEntorno": {
+          "jovens": 0.5344,
+          "demais": 0.4656
+        }
+      },
+      {
+        "id": "secao-029",
+        "votosCandidato": 177,
+        "votosValidos": 357,
+        "perfilEntorno": {
+          "jovens": 0.65,
+          "demais": 0.35
+        }
+      },
+      {
+        "id": "secao-030",
+        "votosCandidato": 88,
+        "votosValidos": 300,
+        "perfilEntorno": {
+          "jovens": 0.1735,
+          "demais": 0.8265
+        }
+      },
+      {
+        "id": "secao-031",
+        "votosCandidato": 89,
+        "votosValidos": 238,
+        "perfilEntorno": {
+          "jovens": 0.3543,
+          "demais": 0.6457
+        }
+      },
+      {
+        "id": "secao-032",
+        "votosCandidato": 144,
+        "votosValidos": 406,
+        "perfilEntorno": {
+          "jovens": 0.2891,
+          "demais": 0.7109
+        }
+      },
+      {
+        "id": "secao-033",
+        "votosCandidato": 137,
+        "votosValidos": 386,
+        "perfilEntorno": {
+          "jovens": 0.291,
+          "demais": 0.709
+        }
+      },
+      {
+        "id": "secao-034",
+        "votosCandidato": 161,
+        "votosValidos": 365,
+        "perfilEntorno": {
+          "jovens": 0.5189,
+          "demais": 0.4811
+        }
+      },
+      {
+        "id": "secao-035",
+        "votosCandidato": 195,
+        "votosValidos": 395,
+        "perfilEntorno": {
+          "jovens": 0.6614,
+          "demais": 0.3386
+        }
+      },
+      {
+        "id": "secao-036",
+        "votosCandidato": 205,
+        "votosValidos": 496,
+        "perfilEntorno": {
+          "jovens": 0.4622,
+          "demais": 0.5378
+        }
+      },
+      {
+        "id": "secao-037",
+        "votosCandidato": 179,
+        "votosValidos": 397,
+        "perfilEntorno": {
+          "jovens": 0.5969,
+          "demais": 0.4031
+        }
+      },
+      {
+        "id": "secao-038",
+        "votosCandidato": 155,
+        "votosValidos": 338,
+        "perfilEntorno": {
+          "jovens": 0.6248,
+          "demais": 0.3752
+        }
+      },
+      {
+        "id": "secao-039",
+        "votosCandidato": 268,
+        "votosValidos": 472,
+        "perfilEntorno": {
+          "jovens": 0.8639,
+          "demais": 0.1361
+        }
+      },
+      {
+        "id": "secao-040",
+        "votosCandidato": 152,
+        "votosValidos": 298,
+        "perfilEntorno": {
+          "jovens": 0.7247,
+          "demais": 0.2753
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1763 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DATAX API v1",
+    "version": "1.0.0",
+    "summary": "Official Brazilian public data with provenance and quality.",
+    "description": "Read-only REST API of DATAX / PIRANOT. Every response carries provenance (`fonte`), quality (`qualidade`) and the single official notice (`aviso`). Methods are published ones (IBGE, BCB, DIEESE, IPEA, ANP, statsmodels, X-13ARIMA-SEATS); no invented indices.",
+    "license": {
+      "name": "MIT (code) / dataset licences per source",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "contact": {
+      "name": "PIRANOT / EJUCA",
+      "url": "https://www.piranot.com.br/datax/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.piranot.com.br/datax/api/v1",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    },
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Catálogo"
+    },
+    {
+      "name": "Indicadores"
+    },
+    {
+      "name": "Preços"
+    },
+    {
+      "name": "Loterias"
+    },
+    {
+      "name": "Eleições"
+    },
+    {
+      "name": "Finanças"
+    },
+    {
+      "name": "Imobiliário"
+    },
+    {
+      "name": "Combustíveis"
+    },
+    {
+      "name": "Saúde"
+    },
+    {
+      "name": "Segurança"
+    },
+    {
+      "name": "Ambiente"
+    },
+    {
+      "name": "Agro"
+    },
+    {
+      "name": "Veículos"
+    },
+    {
+      "name": "Novidades"
+    },
+    {
+      "name": "Verificação"
+    },
+    {
+      "name": "Status"
+    }
+  ],
+  "paths": {
+    "/catalog": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "operationId": "getCatalog",
+        "summary": "Dataset catalog",
+        "description": "Lists every dataset with source, cadence, licence and last promotion. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "busca",
+            "in": "query",
+            "required": false,
+            "description": "Free-text filter",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nome": {
+                                "type": "string"
+                              },
+                              "fonte": {
+                                "type": "string"
+                              },
+                              "cadencia": {
+                                "type": "string"
+                              },
+                              "licenca": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/indicadores": {
+      "get": {
+        "tags": [
+          "Indicadores"
+        ],
+        "operationId": "getIndicadores",
+        "summary": "Official indicators (IPCA, INPC, Selic, ...)",
+        "description": "Monthly/daily official indicator series. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "Indicator id, e.g. ipca",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "date",
+                              "value"
+                            ],
+                            "properties": {
+                              "date": {
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/precos": {
+      "get": {
+        "tags": [
+          "Preços"
+        ],
+        "operationId": "getPrecos",
+        "summary": "Price statistics",
+        "description": "Stratified median and dispersion of collected prices, with margin of error. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "cep",
+            "in": "query",
+            "required": false,
+            "description": "Public CEP (format 00000-000)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "produto",
+            "in": "query",
+            "required": false,
+            "description": "Product name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/correcao": {
+      "get": {
+        "tags": [
+          "Indicadores"
+        ],
+        "operationId": "getCorrecao",
+        "summary": "Monetary correction",
+        "description": "Accumulated factor of an official index between two months (BCB Calculadora do Cidadão method). A month without a published rate is an error, never 0%. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "indice",
+            "in": "query",
+            "required": true,
+            "description": "ipca, inpc, igpm, ...",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "required": true,
+            "description": "Amount in BRL",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "de",
+            "in": "query",
+            "required": true,
+            "description": "Start month YYYY-MM",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ate",
+            "in": "query",
+            "required": true,
+            "description": "End month YYYY-MM",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/loterias/{modalidade}": {
+      "get": {
+        "tags": [
+          "Loterias"
+        ],
+        "operationId": "getLoteria",
+        "summary": "Lottery draws",
+        "description": "Official draws and a chi-square uniformity check. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "modalidade",
+            "in": "path",
+            "required": true,
+            "description": "Lottery modality, e.g. megasena",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "concurso",
+            "in": "query",
+            "required": false,
+            "description": "Draw number",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/eleicoes/{uf}/{municipio}": {
+      "get": {
+        "tags": [
+          "Eleições"
+        ],
+        "operationId": "getEleicoes",
+        "summary": "Election results by municipality",
+        "description": "TSE open data aggregated by municipality. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "uf",
+            "in": "path",
+            "required": true,
+            "description": "State (2 letters)",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "municipio",
+            "in": "path",
+            "required": true,
+            "description": "IBGE 7-digit municipality code",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{7}$"
+            }
+          },
+          {
+            "name": "ano",
+            "in": "query",
+            "required": false,
+            "description": "Election year",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/financas/juros": {
+      "get": {
+        "tags": [
+          "Finanças"
+        ],
+        "operationId": "getJuros",
+        "summary": "Credit interest rates",
+        "description": "BCB average interest rates by modality. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/financas/pix": {
+      "get": {
+        "tags": [
+          "Finanças"
+        ],
+        "operationId": "getPix",
+        "summary": "Pix statistics",
+        "description": "BCB Pix open data (ODbL 1.0). Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "anoMes",
+            "in": "query",
+            "required": false,
+            "description": "YYYY-MM",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/imobiliario/ivgr": {
+      "get": {
+        "tags": [
+          "Imobiliário"
+        ],
+        "operationId": "getIvgr",
+        "summary": "IVG-R housing index",
+        "description": "BCB Residential Real Estate Collateral Value Index. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/imobiliario/creci-sp": {
+      "get": {
+        "tags": [
+          "Imobiliário"
+        ],
+        "operationId": "getCreciSp",
+        "summary": "CRECI-SP real-estate survey",
+        "description": "Published CRECI-SP rental/sale indicators. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/combustiveis": {
+      "get": {
+        "tags": [
+          "Combustíveis"
+        ],
+        "operationId": "getCombustiveis",
+        "summary": "Fuel prices (ANP)",
+        "description": "ANP weekly survey by product and municipality. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "produto",
+            "in": "query",
+            "required": false,
+            "description": "e.g. gasolina-comum",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "municipio",
+            "in": "query",
+            "required": false,
+            "description": "IBGE code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/saude/arboviroses": {
+      "get": {
+        "tags": [
+          "Saúde"
+        ],
+        "operationId": "getArboviroses",
+        "summary": "Arbovirus incidence",
+        "description": "Cases and incidence per 100k with Poisson exact interval. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "municipio",
+            "in": "query",
+            "required": false,
+            "description": "IBGE code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agravo",
+            "in": "query",
+            "required": false,
+            "description": "dengue, chikungunya, zika",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/seguranca/ssp-sp": {
+      "get": {
+        "tags": [
+          "Segurança"
+        ],
+        "operationId": "getSspSp",
+        "summary": "SSP-SP crime statistics",
+        "description": "Official São Paulo state public-safety statistics. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "municipio",
+            "in": "query",
+            "required": false,
+            "description": "IBGE code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/seguranca/sinesp": {
+      "get": {
+        "tags": [
+          "Segurança"
+        ],
+        "operationId": "getSinesp",
+        "summary": "Sinesp national statistics",
+        "description": "Official federal public-safety statistics. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "uf",
+            "in": "query",
+            "required": false,
+            "description": "State (2 letters)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/ambiente/rios": {
+      "get": {
+        "tags": [
+          "Ambiente"
+        ],
+        "operationId": "getRios",
+        "summary": "River levels and flows",
+        "description": "Official hydrological telemetry. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "estacao",
+            "in": "query",
+            "required": false,
+            "description": "Station code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/ambiente/clima": {
+      "get": {
+        "tags": [
+          "Ambiente"
+        ],
+        "operationId": "getClima",
+        "summary": "Climate series",
+        "description": "Monthly precipitation, SPI and ETCCDI indices. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "municipio",
+            "in": "query",
+            "required": false,
+            "description": "IBGE code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/agro/cepea": {
+      "get": {
+        "tags": [
+          "Agro"
+        ],
+        "operationId": "getCepea",
+        "summary": "CEPEA agricultural indicators",
+        "description": "CEPEA/ESALQ indicators. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "produto",
+            "in": "query",
+            "required": false,
+            "description": "e.g. soja",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/De"
+          },
+          {
+            "$ref": "#/components/parameters/Ate"
+          },
+          {
+            "$ref": "#/components/parameters/Formato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/veiculos/ipva-sp": {
+      "get": {
+        "tags": [
+          "Veículos"
+        ],
+        "operationId": "getIpvaSp",
+        "summary": "IPVA-SP",
+        "description": "Published São Paulo IPVA tables. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "ano",
+            "in": "query",
+            "required": false,
+            "description": "Tax year",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/novidades": {
+      "get": {
+        "tags": [
+          "Novidades"
+        ],
+        "operationId": "getNovidades",
+        "summary": "What changed",
+        "description": "Latest promoted datasets and published errata. Serves only from the collected state: a request never calls the external source. / Serve apenas do estado coletado.",
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "description": "ISO date",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "description": "Max items",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dataset with provenance and quality",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/verificar": {
+      "post": {
+        "tags": [
+          "Verificação"
+        ],
+        "operationId": "postVerificar",
+        "summary": "Check a numeric claim against official series",
+        "description": "Compares a stated value with the official series and returns the result with margin and provenance. Never infers causality.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProvenanceEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "dados": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/status.json": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "operationId": "getStatus",
+        "summary": "Service and quality status",
+        "description": "Health, last promotion per dataset and active quarantines.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer <DATAX_API_KEY>"
+      },
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "Same key as BearerAuth, alternative header"
+      }
+    },
+    "parameters": {
+      "De": {
+        "name": "de",
+        "in": "query",
+        "description": "Start (YYYY-MM or YYYY-MM-DD)",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Ate": {
+        "name": "ate",
+        "in": "query",
+        "description": "End (YYYY-MM or YYYY-MM-DD)",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Formato": {
+        "name": "formato",
+        "in": "query",
+        "description": "Response format",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "json",
+            "csv"
+          ],
+          "default": "json"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid parameters",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing or invalid API key",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Dataset or period not available",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "QualityStatus": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "quarentena",
+              "defasado"
+            ],
+            "description": "quarentena = last good version is being served"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "check",
+                "ok"
+              ],
+              "properties": {
+                "check": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "detalhe": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "ultimaPromocaoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ProvenanceEnvelope": {
+        "type": "object",
+        "required": [
+          "fonte",
+          "qualidade",
+          "aviso"
+        ],
+        "properties": {
+          "fonte": {
+            "type": "object",
+            "required": [
+              "nome",
+              "url"
+            ],
+            "properties": {
+              "nome": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "licenca": {
+                "type": "string"
+              }
+            }
+          },
+          "coletadoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metodo": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "formula": {
+                "type": "string"
+              },
+              "referencia": {
+                "type": "string"
+              }
+            }
+          },
+          "margemDeErro": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "qualidade": {
+            "$ref": "#/components/schemas/QualityStatus"
+          },
+          "aviso": {
+            "type": "string",
+            "description": "Single official notice"
+          },
+          "dados": {}
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "erro"
+        ],
+        "properties": {
+          "erro": {
+            "type": "object",
+            "required": [
+              "codigo",
+              "mensagem"
+            ],
+            "properties": {
+              "codigo": {
+                "type": "string"
+              },
+              "mensagem": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "VerificarRequest": {
+        "type": "object",
+        "required": [
+          "indicador",
+          "valor"
+        ],
+        "properties": {
+          "indicador": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "periodo": {
+            "type": "string"
+          },
+          "municipio": {
+            "type": "string",
+            "pattern": "^\\d{7}$"
+          }
+        }
+      },
+      "StatusResponse": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "versao": {
+            "type": "string"
+          },
+          "geradoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "datasets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "atualizadoEm": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "descricao": "Amostra ILUSTRATIVA e anonimizada de preços de cesta de alimentos (demonstração de lib/math; não é medição oficial)",
+  "anonimizacao": "Apenas \"aplicativo A\" e \"aplicativo B\"; sem nomes de varejistas, vendedores ou marcas.",
+  "cepReferencia": "13400-340",
+  "municipio": "Piracicaba/SP",
+  "codigoIbge": "3538709",
+  "moeda": "BRL",
+  "licenca": "CC0 (amostra sintética)",
+  "observacoes": [
+    {
+      "produto": "Arroz tipo 1",
+      "unidade": "5 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 28.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Arroz tipo 1",
+      "unidade": "5 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 30.4,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Feijão carioca",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 8.2,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Feijão carioca",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 8.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Açúcar refinado",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 4.6,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Açúcar refinado",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 4.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Óleo de soja",
+      "unidade": "900 ml",
+      "fonte": "aplicativo A",
+      "precoReais": 7.4,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Óleo de soja",
+      "unidade": "900 ml",
+      "fonte": "aplicativo B",
+      "precoReais": 7.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Café torrado e moído",
+      "unidade": "500 g",
+      "fonte": "aplicativo A",
+      "precoReais": 19.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Café torrado e moído",
+      "unidade": "500 g",
+      "fonte": "aplicativo B",
+      "precoReais": 21.5,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Leite integral",
+      "unidade": "1 L",
+      "fonte": "aplicativo A",
+      "precoReais": 5.1,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Leite integral",
+      "unidade": "1 L",
+      "fonte": "aplicativo B",
+      "precoReais": 5.4,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Farinha de trigo",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 5.3,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Farinha de trigo",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 5.7,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Macarrão espaguete",
+      "unidade": "500 g",
+      "fonte": "aplicativo A",
+      "precoReais": 4.4,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Macarrão espaguete",
+      "unidade": "500 g",
+      "fonte": "aplicativo B",
+      "precoReais": 4.8,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Banana prata",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 6.5,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Banana prata",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 7.2,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Tomate",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 7.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Tomate",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 8.8,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Batata",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 5.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Batata",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 6.4,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Pão francês",
+      "unidade": "1 kg",
+      "fonte": "aplicativo A",
+      "precoReais": 15.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    },
+    {
+      "produto": "Pão francês",
+      "unidade": "1 kg",
+      "fonte": "aplicativo B",
+      "precoReais": 16.9,
+      "data": "2026-11-16",
+      "cep": "13400-340"
+    }
+  ]
+}

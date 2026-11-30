@@ -1,0 +1,121 @@
+{
+  "protocolo": "datax-colab-v1",
+  "jobId": "amostra-06-cidades-similares",
+  "metodoId": "cidades-similares",
+  "versaoContrato": "1.0.0",
+  "competencia": "amostra-ilustrativa-2026-11",
+  "criadoEm": "2026-11-30T12:00:00.000Z",
+  "expiraEm": "2026-12-01T12:00:00.000Z",
+  "tentativa": 0,
+  "maxTentativas": 3,
+  "sha256Entrada": "cbd36a6661784fd9c6ba64e747248149bcb8d1dac8bddcf26aa2eccacd9752d6",
+  "entrada": {
+    "municipios": [
+      {
+        "codigo": "3538709",
+        "variaveis": {
+          "renda": 3.1,
+          "escolaridade": 10.2,
+          "densidade": 297
+        }
+      },
+      {
+        "codigo": "3509502",
+        "variaveis": {
+          "renda": 3.6,
+          "escolaridade": 10.8,
+          "densidade": 1359
+        }
+      },
+      {
+        "codigo": "3526902",
+        "variaveis": {
+          "renda": 2.9,
+          "escolaridade": 9.9,
+          "densidade": 624
+        }
+      },
+      {
+        "codigo": "3543907",
+        "variaveis": {
+          "renda": 3,
+          "escolaridade": 10.1,
+          "densidade": 270
+        }
+      },
+      {
+        "codigo": "3501608",
+        "variaveis": {
+          "renda": 3.3,
+          "escolaridade": 10.5,
+          "densidade": 1960
+        }
+      },
+      {
+        "codigo": "3545803",
+        "variaveis": {
+          "renda": 2.6,
+          "escolaridade": 9.6,
+          "densidade": 1370
+        }
+      },
+      {
+        "codigo": "3503208",
+        "variaveis": {
+          "renda": 2.7,
+          "escolaridade": 9.5,
+          "densidade": 268
+        }
+      },
+      {
+        "codigo": "3520509",
+        "variaveis": {
+          "renda": 3.4,
+          "escolaridade": 10.4,
+          "densidade": 790
+        }
+      },
+      {
+        "codigo": "3552205",
+        "variaveis": {
+          "renda": 3.2,
+          "escolaridade": 10.3,
+          "densidade": 1080
+        }
+      },
+      {
+        "codigo": "3525904",
+        "variaveis": {
+          "renda": 3.9,
+          "escolaridade": 11,
+          "densidade": 745
+        }
+      },
+      {
+        "codigo": "3548906",
+        "variaveis": {
+          "renda": 3.3,
+          "escolaridade": 11.2,
+          "densidade": 220
+        }
+      },
+      {
+        "codigo": "3543402",
+        "variaveis": {
+          "renda": 3.5,
+          "escolaridade": 10.7,
+          "densidade": 1000
+        }
+      },
+      {
+        "codigo": "3506003",
+        "variaveis": {
+          "renda": 3,
+          "escolaridade": 10.4,
+          "densidade": 270
+        }
+      }
+    ],
+    "k": 3
+  }
+}

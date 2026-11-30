@@ -1,0 +1,23 @@
+{
+  "name": "@piranot/datax",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "DATAX — Reproducible statistical engine, hybrid Google Colab batch contracts, OpenAPI v1 and MCP specs for Brazilian public data (PIRANOT / EJUCA)",
+  "type": "module",
+  "homepage": "https://www.piranot.com.br/datax/",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "colab:export": "tsx scripts/colab-export.ts",
+    "colab:ingest": "tsx scripts/colab-ingest.ts",
+    "demo:colab": "tsx scripts/run-sample-benchmarks.ts",
+    "audit:secrets": "node scripts/audit-sanitization.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.0"
+  }
+}

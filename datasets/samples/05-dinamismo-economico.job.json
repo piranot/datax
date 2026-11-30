@@ -1,0 +1,19 @@
+{
+  "protocolo": "datax-colab-v1",
+  "jobId": "amostra-05-dinamismo-economico",
+  "metodoId": "dinamismo-economico",
+  "versaoContrato": "1.0.0",
+  "competencia": "amostra-ilustrativa-2026-11",
+  "criadoEm": "2026-11-30T12:00:00.000Z",
+  "expiraEm": "2026-12-01T12:00:00.000Z",
+  "tentativa": 0,
+  "maxTentativas": 3,
+  "sha256Entrada": "98f3feb48a8cbf1bf55ab0681637773cb481ebec8df945e578c32fc431b919e0",
+  "entrada": {
+    "municipio": "3538709",
+    "ano": 2025,
+    "empresasAtivas": 20000,
+    "empresasAbertas": 1800,
+    "empresasFechadas": 1200
+  }
+}

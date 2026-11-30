@@ -1,0 +1,9 @@
+node_modules/
+.datax-state/
+__pycache__/
+*.pyc
+.env*
+*.db
+*.sqlite*
+*.log
+dist/

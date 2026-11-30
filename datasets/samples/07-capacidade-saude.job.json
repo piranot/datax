@@ -1,0 +1,19 @@
+{
+  "protocolo": "datax-colab-v1",
+  "jobId": "amostra-07-capacidade-saude",
+  "metodoId": "capacidade-saude",
+  "versaoContrato": "1.0.0",
+  "competencia": "amostra-ilustrativa-2026-11",
+  "criadoEm": "2026-11-30T12:00:00.000Z",
+  "expiraEm": "2026-12-01T12:00:00.000Z",
+  "tentativa": 0,
+  "maxTentativas": 3,
+  "sha256Entrada": "54ed214b9504e8670d82201c1006141e92e61bbc5e50166307fc7453d7fc11f2",
+  "entrada": {
+    "municipio": "3538709",
+    "competencia": "2026-09",
+    "leitosSus": 950,
+    "medicos": 2100,
+    "populacao": 430000
+  }
+}

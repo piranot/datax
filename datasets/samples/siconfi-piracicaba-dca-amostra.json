@@ -1,0 +1,78 @@
+{
+  "descricao": "Recorte público da DCA (Anexo I-C) — Receitas Brutas Realizadas, Piracicaba/SP",
+  "fonte": "Tesouro Nacional — Siconfi (API de dados abertos)",
+  "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&no_anexo=DCA-Anexo%20I-C&id_ente=3538709",
+  "licenca": "Dados abertos (Tesouro Nacional)",
+  "codigoIbge": "3538709",
+  "exercicio": 2023,
+  "anexo": "DCA-Anexo I-C",
+  "populacao": 410275,
+  "moeda": "BRL",
+  "linhas": [
+    {
+      "codConta": "TotalReceitas",
+      "conta": "TOTAL DAS RECEITAS (III) = (I + II)",
+      "valorReais": 2844643857.23
+    },
+    {
+      "codConta": "ReceitasExcetoIntraOrcamentarias",
+      "conta": "RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)",
+      "valorReais": 2785829145.97
+    },
+    {
+      "codConta": "RO1.0.0.0.00.0.0",
+      "conta": "Receitas Correntes",
+      "valorReais": 2768659655.29
+    },
+    {
+      "codConta": "RO1.1.0.0.00.0.0",
+      "conta": "Impostos, Taxas e Contribuições de Melhoria",
+      "valorReais": 795442294.16
+    },
+    {
+      "codConta": "RO1.1.1.0.00.0.0",
+      "conta": "Impostos",
+      "valorReais": 702727645.49
+    },
+    {
+      "codConta": "RO1.1.1.2.50.0.0",
+      "conta": "Imposto sobre a Propriedade Predial e Territorial Urbana",
+      "valorReais": 195988053.6
+    },
+    {
+      "codConta": "RO1.1.1.2.53.0.0",
+      "conta": "Impostos sobre Transmissão \"Inter Vivos\" de Bens Imóveis e de Direitos Reais sobre Imóveis",
+      "valorReais": 62825893.53
+    },
+    {
+      "codConta": "RO1.1.1.4.51.1.0",
+      "conta": "Imposto sobre Serviços de Qualquer Natureza - ISSQN",
+      "valorReais": 337667437.59
+    },
+    {
+      "codConta": "RO1.7.0.0.00.0.0",
+      "conta": "Transferências Correntes",
+      "valorReais": 1427577831.74
+    },
+    {
+      "codConta": "RO1.7.1.1.51.0.0",
+      "conta": "1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM",
+      "valorReais": 123497204.54
+    },
+    {
+      "codConta": "RO1.7.2.1.50.0.0",
+      "conta": "Cota-Parte do ICMS",
+      "valorReais": 596425943.46
+    },
+    {
+      "codConta": "RO1.7.2.1.51.0.0",
+      "conta": "Cota-Parte do IPVA",
+      "valorReais": 163052907.04
+    },
+    {
+      "codConta": "RO2.0.0.0.00.0.0",
+      "conta": "Receitas de Capital",
+      "valorReais": 17169490.68
+    }
+  ]
+}

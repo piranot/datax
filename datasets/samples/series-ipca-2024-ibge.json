@@ -1,0 +1,58 @@
+{
+  "descricao": "IPCA — variação mensal (%) em 2024",
+  "fonte": "IBGE, via Banco Central do Brasil (SGS 433)",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json",
+  "licenca": "Dados abertos (IBGE/BCB)",
+  "unidade": "% a.m.",
+  "acumulado2024Pct": 4.83,
+  "pontos": [
+    {
+      "date": "2024-01-01",
+      "value": 0.42
+    },
+    {
+      "date": "2024-02-01",
+      "value": 0.83
+    },
+    {
+      "date": "2024-03-01",
+      "value": 0.16
+    },
+    {
+      "date": "2024-04-01",
+      "value": 0.38
+    },
+    {
+      "date": "2024-05-01",
+      "value": 0.46
+    },
+    {
+      "date": "2024-06-01",
+      "value": 0.21
+    },
+    {
+      "date": "2024-07-01",
+      "value": 0.38
+    },
+    {
+      "date": "2024-08-01",
+      "value": -0.02
+    },
+    {
+      "date": "2024-09-01",
+      "value": 0.44
+    },
+    {
+      "date": "2024-10-01",
+      "value": 0.56
+    },
+    {
+      "date": "2024-11-01",
+      "value": 0.39
+    },
+    {
+      "date": "2024-12-01",
+      "value": 0.52
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "protocolo": "datax-colab-v1",
+  "jobId": "amostra-02-ivs-idhm",
+  "metodoId": "ivs-idhm",
+  "versaoContrato": "1.0.0",
+  "competencia": "amostra-ilustrativa-2026-11",
+  "criadoEm": "2026-11-30T12:00:00.000Z",
+  "expiraEm": "2026-12-01T12:00:00.000Z",
+  "tentativa": 0,
+  "maxTentativas": 3,
+  "sha256Entrada": "1578e9d14a06dcda50463fcd11caf7016e0d1f50f7cefd2ec4d2b16cce38b87b",
+  "entrada": {
+    "municipio": "3538709",
+    "ano": 2022,
+    "indicadores": {
+      "ivsInfraestruturaUrbana": 0.2,
+      "ivsCapitalHumano": 0.3,
+      "ivsRendaTrabalho": 0.25,
+      "idhmLongevidade": 0.85,
+      "idhmEducacao": 0.72,
+      "idhmRenda": 0.78
+    }
+  }
+}

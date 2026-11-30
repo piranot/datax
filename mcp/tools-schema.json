@@ -1,0 +1,341 @@
+{
+  "$comment": "DATAX MCP tool specification. Protocol revision 2025-06-18. Transport: streamable-http.",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "io.github.piranot/datax",
+    "title": "DATAX PIRANOT",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.piranot.com.br/datax/mcp",
+    "authentication": {
+      "headers": [
+        "Authorization: Bearer <DATAX_API_KEY>",
+        "X-Api-Key: <DATAX_API_KEY>"
+      ]
+    }
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "catalogo",
+      "title": "Dataset catalog",
+      "description": "List available datasets with source, cadence, licence and quality status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "busca": {
+            "type": "string",
+            "description": "Free-text filter"
+          },
+          "categoria": {
+            "type": "string",
+            "description": "Category, e.g. financas, saude"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "examples": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "catalogo",
+              "arguments": {
+                "busca": "ipca"
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"dados\": [{\"id\": \"ipca\", \"fonte\": \"IBGE via BCB SGS 433\", \"cadencia\": \"mensal\"}], \"fonte\": {\"nome\": \"IBGE via BCB SGS 433\", \"url\": \"https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json\"}, \"qualidade\": {\"status\": \"ok\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "serie",
+      "title": "Time series",
+      "description": "Return an official time series (date/value) for an indicator.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indicador": {
+            "type": "string",
+            "description": "Indicator id, e.g. ipca"
+          },
+          "de": {
+            "type": "string",
+            "description": "Start YYYY-MM"
+          },
+          "ate": {
+            "type": "string",
+            "description": "End YYYY-MM"
+          },
+          "municipio": {
+            "type": "string",
+            "pattern": "^\\d{7}$",
+            "description": "IBGE code when the series is municipal"
+          }
+        },
+        "required": [
+          "indicador"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "examples": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "serie",
+              "arguments": {
+                "indicador": "ipca",
+                "de": "2024-11",
+                "ate": "2024-12"
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"dados\": [{\"date\": \"2024-11-01\", \"value\": 0.39}, {\"date\": \"2024-12-01\", \"value\": 0.52}], \"fonte\": {\"nome\": \"IBGE via BCB SGS 433\", \"url\": \"https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json\"}, \"qualidade\": {\"status\": \"ok\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "consultar",
+      "title": "Domain query",
+      "description": "Query a domain dataset (prices, fuel, health, security, environment, agro, vehicles, elections, finance, real estate).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dominio": {
+            "type": "string",
+            "enum": [
+              "precos",
+              "combustiveis",
+              "saude",
+              "seguranca",
+              "ambiente",
+              "agro",
+              "veiculos",
+              "eleicoes",
+              "financas",
+              "imobiliario",
+              "loterias"
+            ]
+          },
+          "parametros": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Same parameters as the matching REST endpoint"
+          }
+        },
+        "required": [
+          "dominio"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "examples": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "consultar",
+              "arguments": {
+                "dominio": "saude",
+                "parametros": {
+                  "municipio": "3538709",
+                  "agravo": "dengue"
+                }
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"dados\": {\"municipio\": \"3538709\", \"agravo\": \"dengue\", \"incidenciaPor100mil\": null}, \"qualidade\": {\"status\": \"ok\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "novidades",
+      "title": "What changed",
+      "description": "Latest promoted datasets and published errata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "desde": {
+            "type": "string",
+            "format": "date"
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "examples": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "novidades",
+              "arguments": {
+                "limite": 5
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"dados\": [{\"dataset\": \"ipca\", \"promovidoEm\": \"2024-12-11T12:00:00Z\"}], \"qualidade\": {\"status\": \"ok\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "verificar",
+      "title": "Verify a claim",
+      "description": "Compare a stated number with the official series; returns match, difference and margin. Never infers causality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indicador": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "periodo": {
+            "type": "string",
+            "description": "YYYY-MM"
+          },
+          "municipio": {
+            "type": "string",
+            "pattern": "^\\d{7}$"
+          }
+        },
+        "required": [
+          "indicador",
+          "valor"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "examples": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "verificar",
+              "arguments": {
+                "indicador": "ipca",
+                "valor": 0.52,
+                "periodo": "2024-12"
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"dados\": {\"confere\": true, \"oficial\": 0.52, \"diferenca\": 0}, \"fonte\": {\"nome\": \"IBGE via BCB SGS 433\", \"url\": \"https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json\"}, \"qualidade\": {\"status\": \"ok\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
